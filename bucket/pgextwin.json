@@ -1,0 +1,32 @@
+{
+    "version": "1.0.0",
+    "description": "Unofficial Windows x64 CLI to list, download, verify, and install PostgreSQL 15-19 extensions.",
+    "homepage": "https://pgextwin.github.io/catalog/",
+    "license": {
+        "identifier": "PostgreSQL",
+        "url": "https://github.com/pgextwin/catalog/blob/cli-v1.0.0/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/pgextwin/catalog/releases/download/cli-v1.0.0/pgextwin.exe",
+            "hash": "a86f8fc14f0ca887b039afe87c82d57ea523be8a0730d2d2a002eb36c878fbbe"
+        }
+    },
+    "bin": "pgextwin.exe",
+    "checkver": {
+        "github": "https://api.github.com/repos/pgextwin/catalog/releases?per_page=100",
+        "jsonpath": "$[?(@.draft == false && @.prerelease == false)].tag_name",
+        "regex": "(?:^|\")cli-v([0-9]+\\.[0-9]+\\.[0-9]+)(?:\"|$)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/pgextwin/catalog/releases/download/cli-v$version/pgextwin.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt",
+            "regex": "(?m)^$sha256[ \\t]+\\*?pgextwin\\.exe\\r?$"
+        }
+    }
+}
