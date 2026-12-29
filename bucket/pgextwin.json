@@ -9,7 +9,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/pgextwin/catalog/releases/download/cli-v1.0.0/pgextwin.exe",
-            "hash": "c1b65e4d64a79d239ade514089bc342b88c9577daf6935807606f1cfbf4c6a34"
+            "hash": "bdef87b82d668cbb14696a26a7af1b03e27113c10eb478e080a8f3f09a8d72e9"
         }
     },
     "bin": "pgextwin.exe",
